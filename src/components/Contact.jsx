@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
+import { Mail, MessageCircle, Github, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
 
 export default function Contact() {
   const contactLinks = [
@@ -10,6 +10,14 @@ export default function Contact() {
       value: "daffaabdulfatah@gmail.com",
       href: "mailto:daffaabdulfatah@gmail.com",
       icon: Mail,
+    },
+    {
+      name: "WHATSAPP",
+      value: "+62 838-9050-3365",
+      href: `https://wa.me/6283890503365?text=${encodeURIComponent(
+        "Halo Daffa, saya melihat portfolio Anda dan tertarik untuk berdiskusi mengenai proyek / kolaborasi."
+      )}`,
+      icon: MessageCircle,
     },
     {
       name: "GITHUB",
@@ -132,8 +140,8 @@ export default function Contact() {
                   <motion.a
                     key={item.name}
                     href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     variants={cardVariants}
                     whileHover={{ y: -3, transition: { duration: 0.25, ease: "easeOut" } }}
                     whileTap={{ scale: 0.98 }}
